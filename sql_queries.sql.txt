@@ -1,0 +1,39 @@
+-- =========================
+-- DATABASE SETUP
+-- =========================
+CREATE DATABASE sales_db;
+USE sales_db;
+
+-- =========================
+-- DATA OVERVIEW
+-- =========================
+SELECT COUNT(*) FROM sales;
+SELECT * FROM sales LIMIT 10;
+
+-- =========================
+-- SALES ANALYSIS
+-- =========================
+
+-- Total Sales
+SELECT ROUND(SUM(sales),2) AS total_sales
+FROM sales;
+
+-- Sales by Region
+SELECT Region, ROUND(SUM(sales),2) AS total_sales
+FROM sales
+GROUP BY Region
+ORDER BY total_sales DESC;
+
+-- Top 5 Products by Sales
+SELECT `Product Name`, ROUND(SUM(sales),2) AS revenue
+FROM sales
+GROUP BY `Product Name`
+ORDER BY revenue DESC
+LIMIT 5;
+
+-- Monthly Sales Trend
+SELECT DATE_FORMAT(STR_TO_DATE(`Order Date`, '%m/%d/%Y'), '%Y-%m') AS month,
+       ROUND(SUM(sales),2) AS total_sales
+FROM sales
+GROUP BY month
+ORDER BY month;
